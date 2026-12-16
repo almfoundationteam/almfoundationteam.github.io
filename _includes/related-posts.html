@@ -1,0 +1,19 @@
+{% assign related_count = 0 %}
+<section class="related-section" aria-label="Related Articles">
+  <h2>Continue Reading</h2>
+  <div class="card-grid">
+    {% for post in site.posts %}
+      {% if post.url != page.url and related_count < 2 %}
+        {% assign related_count = related_count | plus: 1 %}
+        <article class="post-card">
+          {% if post.categories.first %}
+            <span class="category-pill">{{ post.categories.first }}</span>
+          {% endif %}
+          <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 22 }}</p>
+          <span class="card-meta">{{ post.date | date: "%b %d, %Y" }}</span>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
