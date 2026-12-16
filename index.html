@@ -1,0 +1,46 @@
+---
+layout: default
+title: "Latest Practical Guides & Articles"
+---
+<section class="hero-section">
+  <div class="container">
+    <h1>{{ site.tagline }}</h1>
+    <p class="hero-sub">{{ site.description }}</p>
+
+    <div class="filter-bar" role="group" aria-label="Filter articles by category">
+      <button class="filter-btn active" data-filter="all">All Articles</button>
+      {% assign categories_list = site.categories | sort %}
+      {% for category in categories_list %}
+        <button class="filter-btn" data-filter="{{ category[0] | slugify }}">{{ category[0] }}</button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="container feed-section">
+  <div class="card-grid" id="postGrid">
+    {% for post in site.posts %}
+      {% assign primary_cat = post.categories.first | default: "General" %}
+      <article class="post-card" data-category="{{ primary_cat | slugify }}">
+        {% if post.image %}
+        <a href="{{ post.url | relative_url }}" class="card-thumb">
+          <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy" width="600" height="338">
+        </a>
+        {% endif %}
+        <div class="card-body">
+          <span class="category-pill">{{ primary_cat }}</span>
+          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncatewords: 24 }}</p>
+          <div class="card-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+            <span>&bull;</span>
+            {% assign words = post.content | number_of_words %}
+            {% assign mins = words | divided_by: 200 %}
+            {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+            <span>{{ mins }} min read</span>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
