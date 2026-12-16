@@ -1,0 +1,10 @@
+{% if site.enable_adsense and site.adsense_publisher_id != "" and site.ad_slot_sidebar_id != "" %}
+<div class="ad-container ad-sidebar" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:300px;height:250px"
+       data-ad-client="{{ site.adsense_publisher_id }}"
+       data-ad-slot="{{ site.ad_slot_sidebar_id }}"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+{% endif %}
