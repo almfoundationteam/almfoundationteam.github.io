@@ -1,1 +1,51 @@
+# ==========================================
+# GLOBAL SITE SETTINGS (Update anytime)
+# ==========================================
+title: "ClearPath Guides"
+tagline: "Practical, Verified Guides for Modern Readers"
+description: "Clear, ethical, and deeply researched English guides on personal finance, productivity, and practical technology."
+url: "https://almfoundationteam.github.io"
+baseurl: ""
+lang: "en"
+author:
+  name: "Editorial Team"
+  email: "contact@yourdomain.com"
 
+# ==========================================
+# FEATURE TOGGLES
+# ==========================================
+enable_adsense: false
+adsense_publisher_id: ""
+ad_slot_intro_id: ""
+ad_slot_mid_id: ""
+ad_slot_bottom_id: ""
+ad_slot_sidebar_id: ""
+
+enable_search: true
+enable_dark_mode: true
+sidebar_right: true
+
+# Auto-Scaling Ad Word Thresholds
+ad_threshold_two: 500
+ad_threshold_three: 1000
+ad_threshold_four: 1800
+
+# ==========================================
+# URL & BUILD SETTINGS (GitHub Pages Native)
+# ==========================================
+permalink: /:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
