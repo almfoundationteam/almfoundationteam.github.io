@@ -1,1 +1,139 @@
+---
+layout: default
+---
+{% assign word_count = content | number_of_words %}
+{% assign read_time = word_count | divided_by: 200 %}
+{% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
 
+{% assign show_ads = true %}
+{% if page.ads == false %}{% assign show_ads = false %}{% endif %}
+
+{% assign show_sidebar = site.sidebar_right %}
+{% if page.sidebar == false %}{% assign show_sidebar = false %}{% endif %}
+
+<div class="container post-layout {% if show_sidebar %}has-sidebar{% else %}single-column{% endif %}">
+  <article class="post-article" itemscope itemtype="https://schema.org/BlogPosting">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>
+      {% if page.categories.first %}
+        <span>&rsaquo;</span>
+        <span>{{ page.categories.first }}</span>
+      {% endif %}
+    </nav>
+
+    <header class="post-header">
+      {% if page.categories.first %}
+        <span class="category-pill">{{ page.categories.first }}</span>
+      {% endif %}
+
+      <h1 class="post-title" itemprop="headline">{{ page.title }}</h1>
+
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+          Published {{ page.date | date: "%b %d, %Y" }}
+        </time>
+        {% if page.last_modified_at %}
+          <span>&bull;</span>
+          <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">
+            Updated {{ page.last_modified_at | date: "%b %d, %Y" }}
+          </time>
+        {% endif %}
+        <span>&bull;</span>
+        <span>{{ read_time }} min read ({{ word_count }} words)</span>
+      </div>
+
+      {% if page.affiliate %}
+      <div class="affiliate-disclosure" role="note">
+        <strong>Disclosure:</strong> Some links in this guide are affiliate links. If you purchase or sign up through them, we may earn a small commission at no extra cost to you. We only recommend ethical, vetted tools.
+      </div>
+      {% endif %}
+    </header>
+
+    {% if page.image %}
+    <figure class="post-hero">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" loading="eager" width="1200" height="675">
+      {% if page.image_caption %}
+        <figcaption>{{ page.image_caption }}</figcaption>
+      {% endif %}
+    </figure>
+    {% endif %}
+
+    {% if page.summary %}
+    <div class="callout-box">
+      <strong>Key Takeaway:</strong> {{ page.summary }}
+    </div>
+    {% endif %}
+
+    {% if page.toc != false %}
+    <div class="mobile-toc-wrapper">
+      {% include toc.html %}
+    </div>
+    {% endif %}
+
+    {% comment %}
+      ============================================================
+      AUTO-SCALING STATIC AD ENGINE (Length-Based)
+      - Under 500 words: 1 ad (intro)
+      - 500-999 words:   2 ads (intro + bottom)
+      - 1000-1799 words: 3 ads (intro + 1 mid + bottom)
+      - 1800+ words:     4 ads (intro + 2 mid + bottom)
+      ============================================================
+    {% endcomment %}
+
+    {% if show_ads %}
+      {% include ad-slot-intro.html %}
+    {% endif %}
+
+    <div class="post-content" itemprop="articleBody">
+      {% assign paragraphs = content | split: "</p>" %}
+      {% assign p_count = paragraphs | size %}
+
+      {% if show_ads and word_count >= site.ad_threshold_four and p_count >= 8 %}
+        {% assign mid_one = p_count | times: 35 | divided_by: 100 %}
+        {% assign mid_two = p_count | times: 70 | divided_by: 100 %}
+        {% for p in paragraphs %}
+          {{ p }}{% unless forloop.last %}</p>{% endunless %}
+          {% if forloop.index == mid_one or forloop.index == mid_two %}
+            {% include ad-slot-mid.html %}
+          {% endif %}
+        {% endfor %}
+      {% elsif show_ads and word_count >= site.ad_threshold_three and p_count >= 5 %}
+        {% assign mid_one = p_count | divided_by: 2 %}
+        {% for p in paragraphs %}
+          {{ p }}{% unless forloop.last %}</p>{% endunless %}
+          {% if forloop.index == mid_one %}
+            {% include ad-slot-mid.html %}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {{ content }}
+      {% endif %}
+    </div>
+
+    {% if show_ads and word_count >= site.ad_threshold_two %}
+      {% include ad-slot-bottom.html %}
+    {% endif %}
+
+    {% if page.tool %}
+      {% include tools/{{ page.tool }} %}
+    {% endif %}
+
+    {% include related-posts.html %}
+  </article>
+
+  {% if show_sidebar %}
+  <aside class="post-sidebar" aria-label="Article Sidebar">
+    <div class="sidebar-sticky">
+      {% if page.toc != false %}
+        {% include toc.html %}
+      {% endif %}
+
+      {% if show_ads %}
+        <div class="desktop-only-ad">
+          {% include ad-slot-sidebar.html %}
+        </div>
+      {% endif %}
+    </div>
+  </aside>
+  {% endif %}
+</div>
